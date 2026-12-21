@@ -60,7 +60,8 @@ public class LoginForm extends JFrame {
         masuk.addActionListener(e -> masuk());
         getRootPane().setDefaultButton(masuk);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1000, 640);
+        Rectangle layar = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(1000, layar.width), Math.min(640, layar.height));
         setLocationRelativeTo(null);
     }
 

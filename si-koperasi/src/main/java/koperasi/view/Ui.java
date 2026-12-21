@@ -162,6 +162,8 @@ final class Ui {
         JScrollPane s = new JScrollPane(t);
         s.setBorder(BorderFactory.createLineBorder(GARIS, 1, true));
         s.getViewport().setBackground(Color.WHITE);
+        // Jangan biarkan banyak baris mendesak halaman keluar dari layar.
+        s.setPreferredSize(new Dimension(s.getPreferredSize().width, 240));
         return s;
     }
 

@@ -72,11 +72,17 @@ public class PelangganPanel extends JPanel {
                 judulIsian("No. HP"), txtHp, label("Hanya angka, 10 sampai 13 digit.", Font.PLAIN, 12, ABU), errHp,
                 judulIsian("Jenis"), pilihJenis,
                 judulWajib("No. anggota", "wajib untuk anggota"), txtNo, errNo, errUmum);
+        JScrollPane gulirForm = new JScrollPane(form);
+        gulirForm.setBorder(null);
+        gulirForm.getViewport().setBackground(Color.WHITE);
+        gulirForm.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        gulirForm.getVerticalScrollBar().setUnitIncrement(16);
+        gulirForm.setMinimumSize(new Dimension(0, 120));
         JPanel kartu = new JPanel(new BorderLayout());
         kartu.setBackground(Color.WHITE);
         kartu.setBorder(kotak(GARIS, 1, 24, 24));
         kartu.setPreferredSize(new Dimension(360, 0));
-        kartu.add(form, BorderLayout.NORTH);
+        kartu.add(gulirForm);
         kartu.add(baris(Color.WHITE, btnSimpan, batal, btnHapus), BorderLayout.SOUTH);
 
         add(kepala, BorderLayout.NORTH);

@@ -17,9 +17,11 @@ import koperasi.model.Petugas;
 public class MenuUtama extends JFrame {
 
     private final JPanel isi = new JPanel(new BorderLayout());
+    private final JScrollPane gulir = new JScrollPane(isi);
     private final Petugas petugas;
     private final JButton beranda = menu("Beranda");
     private final JButton pelanggan = menu("Pelanggan                 F3");
+    private final JButton produk = menu("Produk                      F4");
 
     public MenuUtama(Petugas petugas) {
         super("SI-Koperasi");
@@ -31,7 +33,7 @@ public class MenuUtama extends JFrame {
                 label("<html>Koperasi Mahasiswa<br><br></html>", Font.PLAIN, 13, ABU),
                 beranda, new JSeparator(),
                 nanti("Penjualan baru        F2"), pelanggan,
-                nanti("Produk                      F4"), nanti("Laporan                    F5"));
+                produk, nanti("Laporan                    F5"));
         JPanel bawah = tumpuk(Color.WHITE, new JSeparator(),
                 label(petugas.getNama(), Font.BOLD, 15, TEKS),
                 label("Petugas kasir", Font.PLAIN, 13, ABU), statusDb(HIJAU), keluar);
@@ -42,10 +44,15 @@ public class MenuUtama extends JFrame {
         samping.add(atas, BorderLayout.NORTH);
         samping.add(bawah, BorderLayout.SOUTH);
 
+        gulir.setBorder(null);
+        gulir.getViewport().setBackground(LATAR);
+        gulir.getVerticalScrollBar().setUnitIncrement(16);
+
         add(samping, BorderLayout.WEST);
-        add(isi);
+        add(gulir);
         beranda.addActionListener(e -> tampil(beranda, beranda()));
         pelanggan.addActionListener(e -> tampil(pelanggan, new PelangganPanel()));
+        produk.addActionListener(e -> tampil(produk, new ProdukPanel()));
         keluar.addActionListener(e -> {
             new LoginForm().setVisible(true);
             dispose();
@@ -57,10 +64,18 @@ public class MenuUtama extends JFrame {
                 pelanggan.doClick();
             }
         });
+        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("F4"), "f4");
+        getRootPane().getActionMap().put("f4", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                produk.doClick();
+            }
+        });
         beranda.doClick();
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1280, 800);
+        Rectangle layar = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(1280, layar.width), Math.min(800, layar.height));
         setLocationRelativeTo(null);
     }
 
@@ -78,7 +93,7 @@ public class MenuUtama extends JFrame {
     }
 
     private void tampil(JButton aktif, JComponent halaman) {
-        for (JButton b : new JButton[]{beranda, pelanggan}) {
+        for (JButton b : new JButton[]{beranda, pelanggan, produk}) {
             b.setBackground(b == aktif ? MUDA : Color.WHITE);
             b.setForeground(b == aktif ? HIJAU : TEKS);
         }
@@ -86,6 +101,7 @@ public class MenuUtama extends JFrame {
         isi.add(halaman);
         isi.revalidate();
         isi.repaint();
+        gulir.getViewport().setViewPosition(new Point(0, 0));
     }
 
     private JComponent beranda() {
@@ -105,8 +121,10 @@ public class MenuUtama extends JFrame {
 
         JButton kelola = menu("<html>Kelola pelanggan &nbsp; F3<br><font color='#5F6B78'>Umum dan Anggota Koperasi</font></html>");
         kelola.addActionListener(e -> pelanggan.doClick());
+        JButton kelolaProduk = menu("<html>Kelola produk &nbsp; F4<br><font color='#5F6B78'>Satuan dan timbang, beserta stok</font></html>");
+        kelolaProduk.addActionListener(e -> produk.doClick());
         JPanel pintas = tumpuk(Color.WHITE, kelola,
-                nanti("<html>Kelola produk &nbsp; F4<br>Produk satuan dan timbang, beserta stok</html>"),
+                kelolaProduk,
                 nanti("<html>Laporan &nbsp; F5<br>Struk dan rekap per periode</html>"));
         pintas.setBorder(kotak(GARIS, 1, 8, 8));
 
