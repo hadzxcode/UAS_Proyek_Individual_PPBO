@@ -22,6 +22,8 @@ public class MenuUtama extends JFrame {
     private final JButton beranda = menu("Beranda");
     private final JButton pelanggan = menu("Pelanggan                 F3");
     private final JButton produk = menu("Produk                      F4");
+    private final JButton penjualan = menu("Penjualan baru        F2");
+    private final JButton pelunasan = menu("Pelunasan");
 
     public MenuUtama(Petugas petugas) {
         super("SI-Koperasi");
@@ -38,7 +40,8 @@ public class MenuUtama extends JFrame {
                 Box.createVerticalStrut(6),
                 garisMenu(),
                 Box.createVerticalStrut(6),
-                nanti("Penjualan baru        F2"),
+                penjualan,
+                pelunasan,
                 pelanggan,
                 produk,
                 nanti("Laporan                    F5"));
@@ -79,6 +82,8 @@ public class MenuUtama extends JFrame {
         beranda.addActionListener(e -> tampil(beranda, beranda()));
         pelanggan.addActionListener(e -> tampil(pelanggan, new PelangganPanel()));
         produk.addActionListener(e -> tampil(produk, new ProdukPanel()));
+        penjualan.addActionListener(e -> tampil(penjualan, new TransaksiPanel(petugas, null)));
+        pelunasan.addActionListener(e -> tampil(pelunasan, new PelunasanPanel()));
         keluar.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(this, "Keluar dari aplikasi?", "Konfirmasi",
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -87,6 +92,7 @@ public class MenuUtama extends JFrame {
             }
         });
         pasangAksi("F3", () -> pelanggan.doClick());
+        pasangAksi("F2", () -> penjualan.doClick());
         pasangAksi("F4", () -> produk.doClick());
         beranda.doClick();
 
@@ -129,7 +135,7 @@ public class MenuUtama extends JFrame {
     }
 
     private void tampil(JButton aktif, JComponent halaman) {
-        for (JButton b : new JButton[]{beranda, pelanggan, produk}) {
+        for (JButton b : new JButton[]{beranda, penjualan, pelunasan, pelanggan, produk}) {
             boolean on = b == aktif;
             aturTombol(b, on ? MUDA : Color.WHITE, on ? HIJAU : TEKS);
             b.setFont(font(on ? Font.BOLD : Font.PLAIN, 14));
@@ -148,8 +154,7 @@ public class MenuUtama extends JFrame {
                 DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.forLanguageTag("id-ID")));
 
         JButton mulai = tombol("Mulai penjualan baru", Color.WHITE, HIJAU);
-        mulai.setEnabled(false);
-        mulai.setToolTipText("Belum tersedia pada versi ini");
+        mulai.addActionListener(e -> penjualan.doClick());
         JPanel ajakan = tumpuk(HIJAU,
                 label("Ada pembeli di kasir?", Font.BOLD, 24, Color.WHITE),
                 Box.createVerticalStrut(10),

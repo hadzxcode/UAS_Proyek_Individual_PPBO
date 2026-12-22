@@ -51,4 +51,9 @@ public class AnggotaKoperasi extends Pelanggan {
     public String getJenis() {
         return "ANGGOTA";
     }
+
+    @Override
+    public double getPersenDendaPerHari() {
+        return 0.5; // anggota lebih ringan: 0,5% per hari
+    }
 }

@@ -18,4 +18,9 @@ public class Umum extends Pelanggan {
     public String getJenis() {
         return "UMUM";
     }
+
+    @Override
+    public double getPersenDendaPerHari() {
+        return 1; // 1% per hari
+    }
 }

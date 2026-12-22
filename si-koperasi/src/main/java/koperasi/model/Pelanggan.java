@@ -1,5 +1,7 @@
 package koperasi.model;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import koperasi.util.Validasi;
 
 /** Superclass pelanggan. Aturan diskon ditentukan subclass (polymorphism). */
@@ -56,5 +58,14 @@ public abstract class Pelanggan {
     @Override
     public String toString() {
         return nama + " (" + getJenis() + ")";
+    }
+
+    /** Persen denda per hari keterlambatan; tiap jenis pelanggan berbeda. */
+    public abstract double getPersenDendaPerHari();
+
+    /** Denda = total x persen x hari telat (dibulatkan). Tepat waktu berarti 0. */
+    public double hitungDenda(LocalDate jatuhTempo, LocalDate tglBayar, double total) {
+        long telat = ChronoUnit.DAYS.between(jatuhTempo, tglBayar);
+        return telat <= 0 ? 0 : Math.round(total * getPersenDendaPerHari() / 100 * telat);
     }
 }

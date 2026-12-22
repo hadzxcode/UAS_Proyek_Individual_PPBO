@@ -1,5 +1,6 @@
 package koperasi.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,6 +14,9 @@ public class Penjualan {
     private Pelanggan pelanggan;   // aggregation: pelanggan hidup tanpa penjualan
     private Petugas petugas;       // association
     private String status = "SELESAI";
+    private LocalDate jatuhTempo;
+    private LocalDate tanggalBayar;
+    private double totalTersimpan = -1;
     private final List<DetailPenjualan> details = new ArrayList<>(); // composition
 
     public Penjualan() {
@@ -106,6 +110,32 @@ public class Penjualan {
     }
 
     public double getTotalBayar() {
+        if (details.isEmpty() && totalTersimpan >= 0) {
+            return totalTersimpan; // penjualan lama dibaca dari database
+        }
         return getSubtotal() - getDiskon();
+    }
+
+    public LocalDate getJatuhTempo() {
+        return jatuhTempo;
+    }
+
+    public void setJatuhTempo(LocalDate jatuhTempo) {
+        if (jatuhTempo == null) {
+            throw new IllegalArgumentException("Jatuh tempo tidak boleh kosong.");
+        }
+        this.jatuhTempo = jatuhTempo;
+    }
+
+    public LocalDate getTanggalBayar() {
+        return tanggalBayar;
+    }
+
+    public void setTanggalBayar(LocalDate tanggalBayar) {
+        this.tanggalBayar = tanggalBayar;
+    }
+
+    public void setTotalTersimpan(double totalTersimpan) {
+        this.totalTersimpan = totalTersimpan;
     }
 }

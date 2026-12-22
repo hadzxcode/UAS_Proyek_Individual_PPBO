@@ -35,7 +35,10 @@ CREATE TABLE penjualan (
     subtotal DECIMAL(12,2),
     diskon DECIMAL(12,2),
     total_bayar DECIMAL(12,2),
-    status VARCHAR(10) DEFAULT 'SELESAI',
+    status VARCHAR(15) DEFAULT 'LUNAS',
+    jatuh_tempo DATE NULL,
+    tgl_bayar DATE NULL,
+    denda DECIMAL(12,2) DEFAULT 0,
     FOREIGN KEY (id_pelanggan) REFERENCES pelanggan(id_pelanggan) ON DELETE RESTRICT,
     FOREIGN KEY (id_petugas) REFERENCES petugas(id_petugas) ON DELETE RESTRICT
 );
