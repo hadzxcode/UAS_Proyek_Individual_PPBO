@@ -24,6 +24,7 @@ public class MenuUtama extends JFrame {
     private final JButton produk = menu("Produk                      F4");
     private final JButton penjualan = menu("Penjualan baru        F2");
     private final JButton pelunasan = menu("Pelunasan");
+    private final JButton laporan = menu("Laporan                    F5");
 
     public MenuUtama(Petugas petugas) {
         super("SI-Koperasi");
@@ -44,7 +45,7 @@ public class MenuUtama extends JFrame {
                 pelunasan,
                 pelanggan,
                 produk,
-                nanti("Laporan                    F5"));
+                laporan);
         JPanel bawah = tumpuk(Color.WHITE,
                 garisMenu(),
                 Box.createVerticalStrut(10),
@@ -84,6 +85,7 @@ public class MenuUtama extends JFrame {
         produk.addActionListener(e -> tampil(produk, new ProdukPanel()));
         penjualan.addActionListener(e -> tampil(penjualan, new TransaksiPanel(petugas, null)));
         pelunasan.addActionListener(e -> tampil(pelunasan, new PelunasanPanel()));
+        laporan.addActionListener(e -> tampil(laporan, new LaporanPanel()));
         keluar.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(this, "Keluar dari aplikasi?", "Konfirmasi",
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -94,6 +96,7 @@ public class MenuUtama extends JFrame {
         pasangAksi("F3", () -> pelanggan.doClick());
         pasangAksi("F2", () -> penjualan.doClick());
         pasangAksi("F4", () -> produk.doClick());
+        pasangAksi("F5", () -> laporan.doClick());
         beranda.doClick();
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -125,17 +128,8 @@ public class MenuUtama extends JFrame {
         return s;
     }
 
-    /** Menu yang dibuat pada hari berikutnya. */
-    private JButton nanti(String teks) {
-        JButton b = menu(teks);
-        b.setEnabled(false);
-        b.setToolTipText("Belum tersedia pada versi ini");
-        b.setForeground(new Color(0x9AA3AD));
-        return b;
-    }
-
     private void tampil(JButton aktif, JComponent halaman) {
-        for (JButton b : new JButton[]{beranda, penjualan, pelunasan, pelanggan, produk}) {
+        for (JButton b : new JButton[]{beranda, penjualan, pelunasan, pelanggan, produk, laporan}) {
             boolean on = b == aktif;
             aturTombol(b, on ? MUDA : Color.WHITE, on ? HIJAU : TEKS);
             b.setFont(font(on ? Font.BOLD : Font.PLAIN, 14));
@@ -170,9 +164,10 @@ public class MenuUtama extends JFrame {
         JButton kelolaProduk = menu("<html><div style='padding:2px 0'><b>Kelola produk</b> <span style='color:#7A848F'>F4</span><br>"
                 + "<span style='color:#5F6B78;font-weight:normal'>Satuan dan timbang, beserta stok</span></div></html>");
         kelolaProduk.addActionListener(e -> produk.doClick());
-        JButton laporan = nanti("<html><div style='padding:2px 0'><b>Laporan</b> <span style='color:#9AA3AD'>F5</span><br>"
-                + "<span style='color:#9AA3AD;font-weight:normal'>Struk dan rekap per periode</span></div></html>");
-        JPanel pintas = tumpuk(Color.WHITE, kelola, garisMenu(), kelolaProduk, garisMenu(), laporan);
+        JButton kartuLaporan = menu("<html><div style='padding:2px 0'><b>Laporan</b> <span style='color:#7A848F'>F5</span><br>"
+                + "<span style='color:#5F6B78;font-weight:normal'>Struk dan rekap per periode</span></div></html>");
+        JPanel pintas = tumpuk(Color.WHITE, kelola, garisMenu(), kelolaProduk, garisMenu(), kartuLaporan);
+        kartuLaporan.addActionListener(e -> laporan.doClick());
         pintas.setBorder(BorderFactory.createCompoundBorder(
                 new RoundedLineBorder(GARIS, 1, 12),
                 jarak(8, 8, 8, 8)));

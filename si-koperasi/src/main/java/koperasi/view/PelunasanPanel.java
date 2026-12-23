@@ -9,6 +9,7 @@ import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import koperasi.dao.PenjualanDao;
+import static koperasi.util.Format.rupiah;
 import koperasi.service.PenjualanService;
 
 /** Form pelunasan tagihan: menampilkan denda keterlambatan secara polimorfis. */
@@ -147,9 +148,5 @@ public class PelunasanPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Pembayaran gagal: " + e.getMessage()
                     + "\nPerubahan dibatalkan (rollback).", "Kesalahan", JOptionPane.ERROR_MESSAGE);
         }
-    }
-
-    private static String rupiah(double n) {
-        return String.format("Rp %,.0f", n).replace(',', '.');
     }
 }

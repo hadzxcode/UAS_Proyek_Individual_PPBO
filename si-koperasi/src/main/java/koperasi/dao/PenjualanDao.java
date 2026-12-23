@@ -19,7 +19,7 @@ public class PenjualanDao {
         try (Connection c = Koneksi.buka(); Statement s = c.createStatement(); ResultSet r = s.executeQuery(sql)) {
             while (r.next()) {
                 hasil.add(new Object[]{r.getString(1), r.getString(2), r.getString(3), r.getString(4),
-                        String.format("Rp %,.0f", r.getDouble(5)).replace(',', '.')});
+                        koperasi.util.Format.rupiah(r.getDouble(5))});
             }
         }
         return hasil;
@@ -133,7 +133,7 @@ public class PenjualanDao {
         try (Connection c = Koneksi.buka(); Statement s = c.createStatement(); ResultSet r = s.executeQuery(sql)) {
             while (r.next()) {
                 hasil.add(new Object[]{r.getString(1), r.getString(2), r.getString(3), r.getString(4),
-                        String.format(java.util.Locale.US, "Rp %,.0f", r.getDouble(5)).replace(',', '.'),
+                        koperasi.util.Format.rupiah(r.getDouble(5)),
                         r.getString(6)});
             }
         }

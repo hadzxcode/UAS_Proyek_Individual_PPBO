@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import static koperasi.util.Format.rupiah;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -40,7 +41,6 @@ public class TransaksiPanel extends JPanel {
     private final JLabel lTotal = label("Rp 0", Font.BOLD, 28, TEKS);
     private final JLabel pesan = label(" ", Font.PLAIN, 13, MERAH);
     private final JButton simpan = tombol("Simpan penjualan", HIJAU, Color.WHITE);
-    private List<Produk> hasilCari = new ArrayList<>();
 
     public TransaksiPanel(Petugas petugas, Runnable setelahSimpan) {
         this.petugas = petugas;
@@ -59,9 +59,9 @@ public class TransaksiPanel extends JPanel {
         tabel.getColumnModel().getColumn(0).setPreferredWidth(260);
 
         JButton tambah = tombol("Tambah", HIJAU, Color.WHITE);
-        tambah.addActionListener(e -> tambahItem());
+        tambah.addActionListener(e -> cariProduk());
         cari.addActionListener(e -> cariProduk());
-        jumlah.addActionListener(e -> tambahItem());
+        jumlah.addActionListener(e -> cariProduk());
 
         JPanel atas = new JPanel(new BorderLayout(12, 0));
         atas.setBackground(Color.WHITE);
@@ -80,7 +80,7 @@ public class TransaksiPanel extends JPanel {
         tengah.setBorder(jarak(18, 22, 6, 22));
         tengah.add(atas, BorderLayout.NORTH);
         tengah.add(scroll, BorderLayout.CENTER);
-        tengah.add(label("3 item. Ketik kode atau nama produk di kolom cari, lalu tekan Enter untuk menambah.",
+        tengah.add(label("Ketik kode atau nama produk di kolom cari, lalu tekan Enter untuk menambah.",
                 Font.PLAIN, 13, ABU), BorderLayout.SOUTH);
 
         JPanel kanan = new JPanel(new BorderLayout(0, 0));
@@ -135,6 +135,8 @@ public class TransaksiPanel extends JPanel {
         simpan.addActionListener(e -> simpanTransaksi());
         kosongkan.addActionListener(e -> bersihkan());
 
+        pelanggan.addActionListener(e -> ringkas()); // diskon ikut pelanggan terpilih
+
         muatPelanggan();
         ringkas();
     }
@@ -167,7 +169,7 @@ public class TransaksiPanel extends JPanel {
             }
             @Override protected void done() {
                 try {
-                    hasilCari = get();
+                    List<Produk> hasilCari = get();
                     if (hasilCari.isEmpty()) {
                         pesan.setText("Produk tidak ditemukan.");
                     } else if (hasilCari.size() == 1) {
@@ -184,14 +186,6 @@ public class TransaksiPanel extends JPanel {
                 }
             }
         }.execute();
-    }
-
-    private void tambahItem() {
-        if (hasilCari.size() == 1) {
-            tambahDari(hasilCari.get(0));
-        } else {
-            cariProduk();
-        }
     }
 
     private void tambahDari(Produk p) {
@@ -298,13 +292,8 @@ public class TransaksiPanel extends JPanel {
         model.setRowCount(0);
         cari.setText("");
         jumlah.setText("");
-        hasilCari = new ArrayList<>();
         pesan.setText(" ");
         ringkas();
-    }
-
-    private static String rupiah(double n) {
-        return String.format("Rp %,.0f", n).replace(',', '.');
     }
 
     private static String jenis(Produk p) {
